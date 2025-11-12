@@ -1,0 +1,381 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #87CEEB, #90EE90);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.contenedor-principal {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Encabezado */
+.encabezado {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    text-align: center;
+    color: #2d7a2d;
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #666;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.puntuacion {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.puntos {
+    background: #d4edda;
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #2d7a2d;
+}
+
+.errores {
+    background: #f8d7da;
+    padding: 15px 30px;
+    border-radius: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #d32f2f;
+}
+
+.icono {
+    font-size: 1.5rem;
+    margin-right: 10px;
+}
+
+/* Área de basura */
+.area-basura {
+    text-align: center;
+    margin-bottom: 40px;
+    min-height: 250px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.basura-actual {
+    background: white;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    padding: 40px;
+    display: inline-block;
+    animation: entrada 0.6s ease-out;
+}
+
+@keyframes entrada {
+    from {
+        transform: translateY(-100px) scale(0.5);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.emoji-basura {
+    font-size: 6rem;
+    margin-bottom: 20px;
+}
+
+.nombre-basura {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+}
+
+/* Mensaje */
+.mensaje {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    min-height: 50px;
+    transition: all 0.3s;
+}
+
+.mensaje.correcto {
+    color: #2d7a2d;
+    animation: pulso 0.5s;
+}
+
+.mensaje.incorrecto {
+    color: #d32f2f;
+    animation: agitar 0.5s;
+}
+
+@keyframes pulso {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes agitar {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-20px); }
+    75% { transform: translateX(20px); }
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* Canecas */
+.canecas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.caneca {
+    border-radius: 25px;
+    padding: 40px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.caneca:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.caneca:active {
+    transform: scale(0.98);
+}
+
+.caneca-organico {
+    background: #4caf50;
+    color: white;
+}
+
+.caneca-reciclable {
+    background: white;
+    color: #333;
+    border: 4px solid #ddd;
+}
+
+.caneca-no-reciclable {
+    background: #424242;
+    color: white;
+}
+
+.icono-caneca {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.titulo-caneca {
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.descripcion-caneca {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Pantalla final */
+.pantalla-final {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.contenido-final {
+    background: white;
+    border-radius: 30px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: entrada 0.5s;
+}
+
+.emoji-final {
+    font-size: 5rem;
+    margin-bottom: 20px;
+}
+
+.contenido-final h2 {
+    font-size: 2.5rem;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.puntos-finales {
+    font-size: 1.5rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.puntos-finales span {
+    color: #4caf50;
+    font-weight: bold;
+}
+
+.motivacion {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.boton-reiniciar {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 20px 40px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s;
+}
+
+.boton-reiniciar:hover {
+    background: #45a049;
+    transform: scale(1.05);
+}
+
+/* Información */
+.info {
+    background: #e3f2fd;
+    border-left: 5px solid #2196f3;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.info p {
+    color: #1565c0;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Caras tristes */
+.caras-tristes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.cara-triste {
+    position: absolute;
+    font-size: 4rem;
+    animation: caer 2s linear;
+}
+
+@keyframes caer {
+    from {
+        transform: translateY(-100px) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Caras felices */
+.caras-felices {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+.cara-feliz {
+    position: absolute;
+    font-size: 5rem;
+    animation: flotar 2.5s ease-in;
+}
+
+@keyframes flotar {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 1;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+/* Animación de basura desapareciendo */
+.basura-actual.desaparecer {
+    animation: desaparecer 0.8s ease-in forwards;
+}
+
+@keyframes desaparecer {
+    0% {
+        opacity: 1;
+        transform: scale(1) rotateY(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(0) rotateY(180deg);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .canecas {
+        grid-template-columns: 1fr;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .emoji-basura {
+        font-size: 4rem;
+    }
+    
+    .nombre-basura {
+        font-size: 1.3rem;
+    }
+}

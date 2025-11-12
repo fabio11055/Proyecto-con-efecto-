@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Reciclaje para Niños</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor-principal">
+        <!-- Encabezado -->
+        <div class="encabezado">
+            <h1>🌱 Juego de Reciclaje 🌱</h1>
+            <p class="subtitulo">¡Ayuda a clasificar la basura correctamente!</p>
+            
+            <!-- Puntuación -->
+            <div class="puntuacion">
+                <div class="puntos">
+                    <span class="icono">🏆</span>
+                    <span>Puntos: <span id="puntos">0</span></span>
+                </div>
+                <div class="errores">
+                    <span>Errores: <span id="errores">0</span>/3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Basura cayendo -->
+        <div id="area-basura" class="area-basura">
+            <div id="basura-actual" class="basura-actual">
+                <div id="emoji-basura" class="emoji-basura">🍌</div>
+                <div id="nombre-basura" class="nombre-basura">Cáscaras de frutas</div>
+            </div>
+        </div>
+
+        <!-- Mensaje de retroalimentación -->
+        <div id="mensaje" class="mensaje oculto"></div>
+
+        <!-- Canecas de basura -->
+        <div id="canecas" class="canecas">
+            <!-- Caneca Verde - Orgánico -->
+            <button class="caneca caneca-organico" onclick="verificarRespuesta('organico')">
+                <div class="icono-caneca">🗑️</div>
+                <div class="titulo-caneca">ORGÁNICO</div>
+                <div class="descripcion-caneca">
+                    Restos de comida, cáscaras, hojas, café
+                </div>
+            </button>
+
+            <!-- Caneca Blanca - Reciclable -->
+            <button class="caneca caneca-reciclable" onclick="verificarRespuesta('reciclable')">
+                <div class="icono-caneca">♻️</div>
+                <div class="titulo-caneca">RECICLABLE</div>
+                <div class="descripcion-caneca">
+                    Papel limpio, plástico, latas, vidrio, cartón
+                </div>
+            </button>
+
+            <!-- Caneca Negra - No reciclable -->
+            <button class="caneca caneca-no-reciclable" onclick="verificarRespuesta('no-reciclable')">
+                <div class="icono-caneca">🗑️</div>
+                <div class="titulo-caneca">NO RECICLABLE</div>
+                <div class="descripcion-caneca">
+                    Papel higiénico, colillas, empaques sucios, pañales
+                </div>
+            </button>
+        </div>
+
+        <!-- Pantalla de juego terminado -->
+        <div id="pantalla-final" class="pantalla-final oculto">
+            <div class="contenido-final">
+                <div class="emoji-final">🏆</div>
+                <h2>¡Juego Terminado!</h2>
+                <p class="puntos-finales">Puntuación final: <span id="puntos-finales">0</span> puntos</p>
+                <p class="motivacion">¡Sigue practicando para mejorar! 💪</p>
+                <button class="boton-reiniciar" onclick="reiniciarJuego()">Jugar de nuevo</button>
+            </div>
+        </div>
+
+        <!-- Información -->
+        <div class="info">
+            <p>💡 Recuerda: Cuidar el planeta empieza separando bien la basura</p>
+        </div>
+
+        <!-- Caras tristes para cuando se equivoca -->
+        <div id="caras-tristes" class="caras-tristes oculto"></div>
+
+        <!-- Caras felices para cuando acierta -->
+        <div id="caras-felices" class="caras-felices oculto"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
